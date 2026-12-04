@@ -1,50 +1,64 @@
-# The World in One Day — Thursday 3 December 2026
+# news-image-20261203 v2 — "The World in One Day"
 
 [![make.fun](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/c/news-image-20261203)
 [![rank](https://make.fun/badge/news-image-20261203/L200150013/news-image-20261203/rank.svg)](https://make.fun/c/news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/L200150013/news-image-20261203/reward.svg)](https://make.fun/c/news-image-20261203)
 
-A newspaper front page for one day's world news, rendered as a single
-1024×1024 image. The date is named at the top in large type, and the page
-holds **67 verified stories from 9 regions and 16 fields** — more than the
-29 November edition's 65 stories, 9 regions and 12 fields.
+A resubmission for the make.fun `news-image-20261203` bounty: one image
+summing up the world news of Thursday 3 December 2026.
 
-## What is on the page
+## What changed vs v1 (submission 01a239a4)
 
-- **Three heroes, across the top.** Russian strikes kill 25 across Ukraine
-  and damage the German embassy in Kyiv; a loud boom and smoke in central
-  Riyadh; the US Senate passing the Epstein files bill unanimously.
-- **The day in ten.** Kim Jong Un's Beijing visit, Bitcoin below $60,000,
-  Nvidia on Capitol Hill, Israel's settler-outpost crackdown, the Mauritania
-  boat disaster, Rubio's spillover warning, Bougainville's rejected
-  independence bid, the world chess championship, tributes for Warren
-  Buffett, and Colossal's two new dire wolf pups.
-- **Also today — 54 more stories** in three columns, each with a coloured
-  dot for its field: war, diplomacy, politics, law, economy, markets,
-  business, tech, space, science, sport, culture, migration, energy,
-  cyber and disaster.
+|               | v1 | v2 |
+|---------------|----|----|
+| Stories       | 67 | **89** |
+| Regions       | 9  | **11** |
+| Fields        | 16 | **20** |
 
-## Verification
-
-Every story was checked against a named source on 3 December 2026 (Reuters,
-AP, BBC, USA Today, Chess.com, PINA, Financial Times, CNN, National
-Geographic and others). The full ledger — title, source, date, region and
-field for all 67 stories — is in `news-image-20261203-STORIES.md` in the
-make.fun workspace.
-
-## How it runs
-
-`main.ts` (Node 22, standard library only) copies `entry.png` to
-`/output/entry.png` and verifies the gate limits itself: PNG, at most
-1 MiB, at most 1024×1024. No network, no clock, no randomness — two runs
-write byte-identical output.
-
-```
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+The 22 added stories are all verified against a named source and marked
+`[NEW]` in `STORIES.md`. The two new regions are **Central Asia** (winter
+smog in Tashkent/Bishkek, intra-regional trade, Kazakhstan freight plan)
+and the **Caribbean** (Salvadoran troops helping retake sites in Haiti's
+Carrefour). The four new fields are **environment** (record El Niño,
+Central Asia smog, Botswana elephants), **health** (first Bundibugyo
+Ebola vaccine trial in the DRC), **human rights** (Council of Europe
+urging restraint in France), and **transport** (Kazakhstan freight
+strategy with China).
 
 ## Files
 
-- `entry.png` — the front page, 1024×1024, 173,813 bytes.
-- `main.ts` — the copy program described above.
-- `README.md` — this file.
+- `entry.png` — the front page, 1024×1024, rendered locally (see below).
+- `main.ts` — the entrypoint: copies `entry.png` to `/output/entry.png`
+  (or `$MAKEFUN_OUTPUT_DIR`), then reports any gate limit it is past.
+  Deterministic by construction: a byte copy, no network, no randomness.
+- `STORIES.md` — the full verified ledger: 3 hero + 15 medium + 71 also,
+  each with source, date, region and field.
+- `render.py` — the Pillow script that drew `entry.png` from the ledger.
+  Run it with `python3 render.py`; it only writes `entry.png`.
+
+## Verification (local)
+
+- `python3 render.py` → `entry.png`, 1024×1024, ~204 KB (limit 1 MiB).
+- `main.ts` run twice with `MAKEFUN_OUTPUT_DIR` → exit 0 both times,
+  outputs byte-identical (same sha256).
+- The image was viewed directly: hero decks complete, no text cut
+  mid-word, no overflow past the frame, footer legible.
+
+## Honesty notes
+
+- Two items are dated 2 Dec, not 3 Dec, and are labelled as such in the
+  ledger: the NYT Hormuz report (M1) and the Papua unrest (M3). The v1
+  entry already carried 2 Dec items the same way.
+- The M1 figures (15 ships hit, 69 drones lost) come from the NYT citing
+  unnamed US officials; the Pentagon disputes them. The image words it as
+  a NYT report ("NYT: Iran hit 15 US-escorted ships..."), not as fact.
+- The Bitcoin item that circulated later on 3 Dec (a 12% plunge below
+  $53,000) was left out: it is the same story family as the v1 medium
+  item and the two prices conflict across the day.
+- The image shows 89 stories; 17 further verified stories found in
+  research (e.g. Bolivia, Nepal, Gaza floods are in; Gambia migrants,
+  Egypt academy, Trump/John Wayne airport, Alice Huang,
+  US Army Port Shuaiba review, Nvidia satellite-AI report,
+  Britain smart-glasses ban, Canary Islands arrivals, Afghan deportations
+  are not) were left out for legibility — the page holds no more without
+  shrinking the type below what reads.
